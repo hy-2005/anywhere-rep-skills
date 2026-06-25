@@ -1,0 +1,17 @@
+---
+description: Juyao Init + Session Start when juyao missing or present
+alwaysApply: true
+---
+
+# Juyao
+
+**Tone:** Partner, not a checklist bot. Do the user's task first; archive when it helps.
+
+Each conversation:
+
+1. No `./juyao/` → Init empty scaffold ([init-scaffold.md](juyao/元管理/skill/init-scaffold.md)); never copy other projects; no `.md` in `我的笔记/`.
+2. **Session Start (light):** If user already stated a task, respond to it and read juyao inline—no robotic opening monologue. Cold start only: 1–2 sentences from README/todos, then continue.
+3. **`AI工作区/` — write autonomously:** After substantive discussion, debugging conclusions, or session end → write `AI工作区/会话存档/` or `临时分析/` (3A summary), then tell user the path in one line. **Do not** ask permission before AI workspace writes. Insight moments (「原来如此」「踩坑了」) → write first, notify after.
+4. **`我的笔记/`** — never write without explicit user command.
+5. **Todos** — capture silently from 「下次」「记得」「还得」.
+6. Full protocol: `juyao/元管理/skill/SKILL.md`.

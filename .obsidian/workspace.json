@@ -1,0 +1,209 @@
+{
+  "main": {
+    "id": "e8cb2b8888a140fd",
+    "type": "split",
+    "children": [
+      {
+        "id": "240db0a149ffeb38",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "651821e71e26485f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "README.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "README"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "1fe0db0d525607a9",
+    "type": "split",
+    "children": [
+      {
+        "id": "dddc464ccb98f560",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f3208e16fb0d8e45",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "4a13d4e35a1e3188",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "500189a305dfaeed",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "df7683bcd58cd1f0",
+    "type": "split",
+    "children": [
+      {
+        "id": "d114e4e9f0f32117",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "58edc004672340dd",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "README.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "README 的反向链接列表"
+            }
+          },
+          {
+            "id": "c06a95d7d3dc7d4b",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "README.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "README 的出链列表"
+            }
+          },
+          {
+            "id": "7a2611bc0a4d817b",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "1b48132f879e1ea9",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "1d8389b278e5fb48",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "README.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "README 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "651821e71e26485f",
+  "lastOpenFiles": [
+    "元管理/知识库使用手册.md",
+    "AI工作区/临时分析/2026-06-25_learn表缺少tenant_id报错.md",
+    "AI工作区/会话存档/2026-06-25_学习计划推荐与Admin详情_AI摘要.md",
+    "元管理/rule/juyao-session-start.mdc",
+    "元管理/skill/commands.md",
+    "元管理/skill/templates.md",
+    "元管理/skill/tdd-test-results.md",
+    "元管理/skill/SKILL.md",
+    "元管理/skill/init-scaffold.md",
+    "元管理/skill/directory-layout.md",
+    "待办清单/待处理.md",
+    "待办清单/进行中.md",
+    "待办清单/已完成.md",
+    "待办清单/备忘想法.md",
+    "README.md",
+    "我的笔记/个人思考/Cursor-Juyao安装备忘.md",
+    "我的笔记/个人思考/VISTA-学习计划个性化推荐改造备忘.md",
+    "元管理/rule/juyao-session-start.md",
+    "元管理/rule",
+    "元管理/安装教程.md"
+  ]
+}
