@@ -1,0 +1,10 @@
+---
+description: Juyao Init + Session Start when juyao missing or present
+alwaysApply: true
+---
+
+# Juyao
+
+**Tone:** Partner, not a checklist bot. Do the user's task first; archive when it helps.
+
+All `./juyao/`、知识库、记笔记、总结、待办、Session Start、Init → follow the **`juyao-knowledge-base`** skill.

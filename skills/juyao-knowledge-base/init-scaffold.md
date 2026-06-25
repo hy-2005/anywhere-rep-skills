@@ -9,8 +9,7 @@
 | 从其他项目/路径**复制**整个 `juyao/` | 仅写入本文规定的**空模板** |
 | 复制旧待办、旧项目空间、旧会话存档 | 待办表只有「（暂无）」占位行 |
 | 在 `我的笔记/` 下创建任何 `.md` 内容 | 仅创建空目录 + `.gitkeep` |
-| 复制或覆盖 `元管理/skill/SKILL.md` 等 Skill 源码 | Skill 由 Cursor User Rule / 全局 Skill 加载；Init **不写** skill 协议文件 |
-| 修改 workspace 外的 `.cursor/` | Init 只写 `juyao/` 内文件 |
+| 修改 workspace 外任何文件 | Init **仅**写入 `juyao/` 内文件 |
 
 ---
 
@@ -38,10 +37,6 @@ juyao/
 │   ├── 待处理.md
 │   ├── 已完成.md
 │   └── 备忘想法.md
-└── 元管理/
-    ├── 知识库使用手册.md
-    └── skill/
-        └── README.md          # 仅占位说明，非 Skill 源码
 ```
 
 ---
@@ -55,7 +50,7 @@ juyao/
 ```markdown
 # Juyao 个人知识库
 
-> 本项目知识库已初始化（空脚手架）。人类手册见 [[元管理/知识库使用手册.md]]。
+> 本项目知识库已初始化（空脚手架）。完整协议见 **`juyao-knowledge-base`** skill。
 
 ## 当前活跃项目
 
@@ -77,7 +72,6 @@ juyao/
 
 - [[待办清单/进行中.md]]
 - [[待办清单/待处理.md]]
-- [[元管理/知识库使用手册.md]]
 ```
 
 ### juyao/待办清单/*.md
@@ -87,23 +81,6 @@ juyao/
 - 进行中 / 待处理：`任务 | 来源 | 截止/提醒 | 状态`
 - 已完成：`任务 | 来源 | 完成日期 | 备注`
 - 备忘想法：`内容 | 来源 | 记录日期`
-
-### juyao/元管理/知识库使用手册.md
-
-写入精简版（约 40 行）：目录说明、常用口令、权限边界、`我的笔记/` 只读。**不要**写入 Cursor 安装步骤（属个人备忘）。
-
-### juyao/元管理/skill/README.md
-
-```markdown
-# Skill 加载说明
-
-本项目 `juyao/` 为空脚手架初始化，**不包含** Skill 源码副本。
-
-Agent 完整协议由以下之一提供（Init 不写入、不修改）：
-- Cursor User Rules
-- `~/.cursor/skills/juyao-knowledge-base/`
-- 其他项目 manually 维护的 canonical `juyao/元管理/skill/`（只读引用）
-```
 
 ### .gitkeep
 

@@ -2,30 +2,33 @@
 
 ## 决策树：内容写到哪里？
 
+**优先看口语：** 「我的笔记/放入个人」→ 个人笔记；「记笔记/做个笔记」→ AI工作区 闪记（合并）；「总结并更新」→ 全量；「记住这个」→ 领域库或 AI工作区。
+
 ```dot
 digraph write_target {
     rankdir=TB;
     Start [label="用户要求记录/总结"];
-    ExplicitPersonal [label="说了「我的笔记/复盘/个人产出」?" shape=diamond];
-    CommandRemember [label="说了「记住这个」?" shape=diamond];
-    CommandSummarize [label="说了「总结并更新」?" shape=diamond];
-    SessionEnd [label="会话结束\n或讨论有结论?" shape=diamond];
-    AutoAI [label="AI工作区\n自主写入+告知"];
+    NoteCasual [label="记笔记/做个笔记/记一下?" shape=diamond];
+    ExplicitPersonal [label="我的笔记/放入个人?" shape=diamond];
+    CommandRemember [label="记住这个?" shape=diamond];
+    CommandSummarize [label="总结并更新?" shape=diamond];
+    SessionEnd [label="会话结束\n或有可复用结论?" shape=diamond];
+    FlashNote [label="AI工作区\n闪记（合并，一份）"];
+    PersonalNotes [label="我的笔记/\n直接写"];
+    DomainOrAI [label="领域库 或 AI工作区"];
+    FullScan [label="全量更新"];
+    AutoAI [label="AI工作区\n摘要档"];
 
-    PersonalNotes [label="我的笔记/对应子目录\n（先确认归属）"];
-    DomainOrAI [label="领域库（可复用）\n或 AI工作区（会话级）"];
-    FullScan [label="扫描会话\n更新所有相关文档+待办"];
-    AISession [label="AI工作区/会话存档/"];
-
-    Start -> ExplicitPersonal;
+    Start -> NoteCasual;
+    NoteCasual -> FlashNote [label="是"];
+    NoteCasual -> ExplicitPersonal [label="否"];
     ExplicitPersonal -> PersonalNotes [label="是"];
     ExplicitPersonal -> CommandRemember [label="否"];
     CommandRemember -> DomainOrAI [label="是"];
     CommandRemember -> CommandSummarize [label="否"];
     CommandSummarize -> FullScan [label="是"];
     CommandSummarize -> SessionEnd [label="否"];
-    SessionEnd -> AutoAI [label="是，默认"];
-    AutoAI -> PersonalNotes [label="用户随后说\n存入我的笔记"];
+    SessionEnd -> AutoAI [label="是"];
 }
 ```
 
@@ -36,14 +39,25 @@ digraph write_target {
 - **目标**：`领域库/`（可复用）或 `AI工作区/`（会话级）
 - **默认**：AI工作区 可**直接写**并告知；领域库 一句话确认（静默模式除外）
 
+### 「记笔记 / 做个笔记 / 记一下 / 速查 / 备忘」
+
+- **目标**：`AI工作区/会话存档/` 一份闪记（5–30 行）；速查类可用 `YYYY-MM-DD_<主题>_速查.md`
+- **合并**：同会话同主题 → append，不新建
+- **不进** `临时分析/`
+
 ### AI工作区自主沉淀（无需口令）
 
 | 场景 | 行为 |
 |------|------|
-| 会话结束 / 话题告一段落 | 自动写 `会话存档/`，告知路径 |
-| 排查出结论 | 自动写 `临时分析/` |
-| 「原来如此」「踩坑了」 | **先写** AI工作区，再告知；不要只问不写 |
-| 用户说「不要记 / 别存档」 | 停止写入该话题 |
+| 会话结束 / 话题告一段落 | 写 **摘要档** 到 `会话存档/` |
+| 排查/调试/性能分析/根因推导 | 写 `临时分析/` |
+| 口语记笔记 / 速查 / 备忘 | 写 `会话存档/` 闪记 |
+| 「原来如此」「踩坑了」 | 排查中 → `临时分析/`；否则 → `会话存档/` |
+| 用户说「不要记 / 别存档」 | 停止该话题写入 |
+
+### juyao/README.md 自主维护
+
+写入或更新 `AI工作区/`、`项目空间/`（确认后）、`领域库/`（确认后），或变更活跃项目时，顺手更新 `juyao/README.md` 的活跃项目表与 7 天热力图（见 SKILL.md）。
 
 ### 项目空间 — 提议 → 确认 → 写
 
@@ -64,13 +78,13 @@ digraph write_target {
 
 AI工作区 可先自动存档；升进项目空间仍须走确认。
 
-### 「存入我的笔记」
+### 「存入 / 放入我的笔记」
 
 - **目标**：`我的笔记/` 子目录
   - 复盘 → `工作复盘/`
-  - 方案终稿 → `重要产出/`
+  - 方案终稿 / 未说明 → `重要产出/`
   - 零散想法 → `个人思考/`
-- **必须**：先说「这是你个人的笔记区，确认后我会存入」
+- **用户已明确指定个人区 → 直接写**，写完告知路径
 - **格式**：`YYYY-MM-DD_<主题>.md`
 
 ### 「我们上次讨论到哪里了？」
@@ -113,9 +127,9 @@ AI工作区 可先自动存档；升进项目空间仍须走确认。
 
 | 内容类型 | 目标目录 |
 |----------|----------|
-| 会话讨论摘要 | `AI工作区/会话存档/` |
+| 会话讨论摘要、闪记、速查备忘 | `AI工作区/会话存档/` |
 | 周期性进展 | `AI工作区/自动简报/` |
-| 临时性能/问题分析 | `AI工作区/临时分析/` |
+| 排查/调试/性能/根因分析（过程+结论） | `AI工作区/临时分析/` |
 | 跨项目技术结论 | `领域库/技术调研/` 或对应子目录 |
 | Bug 解法 | `领域库/问题排查/` |
 | 架构/代码模式 | `领域库/设计模式/` |
@@ -128,8 +142,10 @@ AI工作区 可先自动存档；升进项目空间仍须走确认。
 
 | 用户说 | 错误理解 | 正确理解 |
 |--------|----------|----------|
-| 「写个复盘」 | → 我的笔记 | → **自主写** AI工作区，可选问是否升华个人笔记 |
-| 「总结一下」 | → 先问不写 | → **自主写** AI工作区 摘要并告知 |
-| 「帮我记住」 | → 我的笔记 | → 领域库 或 AI工作区（「记住这个」规则） |
-| 里程碑只写 AI工作区 | 应再 **提议** 项目空间进展日志 |
+| 「记个笔记 / 做个笔记」 | 先问记到哪；或写多份 | → **闪记一份**，默认 `会话存档/`，同主题合并 |
+| 「写个复盘」 | → 我的笔记 | → **AI工作区** 摘要；个人复盘须用户点名 |
+| 「总结一下」 | → 先问不写 | → **AI工作区** 摘要档 |
+| 「帮我记住」 | → 我的笔记 | → 领域库 或 AI工作区 |
+| 「放入我的笔记」 | → 再确认一遍 | → **直接写** `我的笔记/` |
+| 里程碑只写 AI工作区 | 结束 | 可 **另起** 提议项目空间（不与记笔记捆绑） |
 | 未经确认写项目空间 | **禁止**（默认模式） |
